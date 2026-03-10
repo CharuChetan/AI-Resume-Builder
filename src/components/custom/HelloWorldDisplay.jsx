@@ -1,24 +1,14 @@
-import React, { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { getHelloWorldMessage } from '@/service/HelloWorldService';
-import { cn } from '@/lib/utils';
+import React from 'react';
+import { getHelloWorld } from '@/pageServices/helloService';
 
-const HelloWorldDisplay = ({ className }) => {
-  const [message, setMessage] = useState('');
-
+/**
+ * HelloWorldDisplay component
+ * Renders a standardized greeting using the helloService.
+ */
+const HelloWorldDisplay = () => {
   return (
-    <div className={cn("p-4 border rounded-md shadow-sm bg-card", className)}>
-      <Button 
-        variant="outline" 
-        onClick={() => setMessage(getHelloWorldMessage())}
-      >
-        Generate Hello World
-      </Button>
-      {message && (
-        <p className="mt-2 text-lg font-semibold text-primary animate-in fade-in duration-500">
-          {message}
-        </p>
-      )}
+    <div className="p-4 border border-gray-200 rounded-lg shadow-sm bg-white mb-6">
+      <h2 className="text-xl font-bold text-gray-800">{getHelloWorld()}</h2>
     </div>
   );
 };
