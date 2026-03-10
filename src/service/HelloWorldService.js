@@ -1,7 +1,9 @@
 /**
- * A simple service to demonstrate AI-driven text retrieval.
- * @returns {string} The Hello World message.
+ * Simple service to demonstrate integration 
+ * and console output patterns.
  */
-export const getHelloWorldMessage = () => {
-  return "Hello World from AI Resume Builder!";
+export const sayHello = (name = "World") => {
+  const message = `Hello, ${name}! Welcome to AI Resume Builder.`;
+  console.log(message);
+  return message;
 };

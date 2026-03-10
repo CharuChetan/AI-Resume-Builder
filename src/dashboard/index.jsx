@@ -1,24 +1,28 @@
 import React from 'react';
-import AddResume from './components/AddResume';
-import HelloWorldDisplay from '@/components/custom/HelloWorldDisplay';
+import { sayHello } from '@/service/HelloWorldService';
+import { Button } from '@/components/ui/button';
 
-function Dashboard() {
-  return (
-    <div className='p-10 md:px-20 lg:px-32'>
-      <h2 className='font-bold text-3xl'>My Resume</h2>
-      <p>Start creating AI resume to your next job role</p>
-      
-      {/* Integration of HelloWorldDisplay for testing */}
-      <div className="my-6">
-        <HelloWorldDisplay />
-      </div>
+/**
+ * Dashboard Component
+ * Serves as the central hub for user resume management.
+ */
+const Dashboard = () => {
+    
+    const handleTest = () => {
+        sayHello("Developer");
+    };
 
-      <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 mt-10'>
-        <AddResume />
-        {/* Existing ResumeCardItems would follow here */}
-      </div>
-    </div>
-  );
-}
+    return (
+        <div className="p-10">
+            <h1 className="text-3xl font-bold">My Dashboard</h1>
+            <p className="mt-2 text-gray-600">Start creating or managing your AI-powered resumes.</p>
+            
+            {/* Integration Point for HelloWorldService */}
+            <div className="mt-6">
+                <Button onClick={handleTest}>Test Hello World</Button>
+            </div>
+        </div>
+    );
+};
 
 export default Dashboard;
