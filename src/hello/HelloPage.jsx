@@ -1,28 +1,42 @@
-import React from 'react';
-import { Button } from '@/components/ui/button';
+import React from 'react'
+import { Button } from '@/components/ui/button'
+import { useNavigate } from 'react-router-dom'
 
 /**
  * HelloPage Component
- * A simple demonstration page to verify routing and shadcn/ui integration.
+ * A simple "Hello World" demonstration page that integrates with the 
+ * project's styling and UI components.
  */
-const HelloPage = () => {
+function HelloPage() {
+  const navigate = useNavigate();
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4">
-      <div className="p-10 bg-white rounded-lg shadow-md text-center max-w-md w-full">
-        <h1 className="text-4xl font-bold text-primary mb-4">Hello World</h1>
-        <p className="text-gray-600 mb-6 text-lg">
-          Welcome to the AI Resume Builder. This is a new functional route created to demonstrate architecture expansion.
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4 text-center">
+      <div className="bg-white p-10 rounded-xl shadow-md border border-gray-100">
+        <h1 className="text-4xl font-extrabold text-primary mb-4 tracking-tight">
+          Hello World
+        </h1>
+        <p className="text-gray-600 mb-8 max-w-md mx-auto">
+          Welcome to the AI Resume Builder environment. This route has been successfully 
+          registered and uses the project's design system.
         </p>
-        <Button 
-          variant="default"
-          onClick={() => window.history.back()}
-          className="w-full md:w-auto"
-        >
-          Go Back
-        </Button>
+        <div className="flex gap-4 justify-center">
+          <Button 
+            variant="default"
+            onClick={() => navigate('/')}
+          >
+            Return to Home
+          </Button>
+          <Button 
+            variant="outline"
+            onClick={() => navigate('/dashboard')}
+          >
+            Go to Dashboard
+          </Button>
+        </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default HelloPage;
+export default HelloPage
