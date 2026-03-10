@@ -18,9 +18,7 @@ function Contect() {
   const saveQuery = (e) => {
     e.preventDefault();
     setLoader(true);
-    CreateQuery({
-      data: formData,
-    })
+    CreateQuery(formData)
       .then((res) => {
         setLoader(false);
         toast("Your Query submitted, we will connect soon.");
